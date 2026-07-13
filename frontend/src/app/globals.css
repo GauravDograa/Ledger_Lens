@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand-50: oklch(0.98 0.02 250);
+  --color-brand-100: oklch(0.95 0.04 250);
+  --color-brand-500: oklch(0.55 0.18 254);
+  --color-brand-700: oklch(0.42 0.16 254);
+  --color-brand: var(--color-brand-500);
+  --color-brand-foreground: oklch(0.99 0 0);
+
+  /* Surface */
+  --color-surface: oklch(1 0 0);
+  --color-surface-muted: oklch(0.97 0.005 250);
+  --color-border: oklch(0.92 0.005 250);
+
+  /* Status */
+  --color-success-50: oklch(0.97 0.04 150);
+  --color-success-500: oklch(0.62 0.16 150);
+  --color-success-700: oklch(0.5 0.15 150);
+  --color-success: var(--color-success-500);
+
+  --color-warning-50: oklch(0.97 0.05 80);
+  --color-warning-500: oklch(0.72 0.16 80);
+  --color-warning-700: oklch(0.6 0.16 80);
+  --color-warning: var(--color-warning-500);
+
+  --color-danger-50: oklch(0.97 0.04 25);
+  --color-danger-500: oklch(0.6 0.2 25);
+  --color-danger-700: oklch(0.48 0.2 25);
+  --color-danger: var(--color-danger-500);
+
+  --color-info-50: oklch(0.97 0.04 240);
+  --color-info-500: oklch(0.62 0.16 240);
+  --color-info-700: oklch(0.5 0.16 240);
+  --color-info: var(--color-info-500);
+
+  /* Status tones for badges / progress */
+  --color-status-completed: var(--color-success-500);
+  --color-status-running: var(--color-info-500);
+  --color-status-review: var(--color-warning-500);
+  --color-status-failed: var(--color-danger-500);
+  --color-status-pending: oklch(0.62 0.01 250);
+
+  /* Spacing */
+  --spacing-page: 1.25rem;
+
+  /* Radius */
+  --radius-card: 0.875rem;
+  --radius-pill: 9999px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-overlay: 0 8px 24px rgb(15 23 42 / 0.12);
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: oklch(0.98 0.005 250);
+  color: oklch(0.18 0.02 250);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.8 0.01 250) transparent;
+}
+
+/* Reusable focus ring for keyboard users (used by primitives) */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}

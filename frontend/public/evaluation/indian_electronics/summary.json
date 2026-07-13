@@ -1,0 +1,34 @@
+{
+  "documents": 85,
+  "expected_types": {
+    "gst_invoice": 24,
+    "tax_invoice": 20,
+    "purchase_order": 12,
+    "receipt": 10,
+    "challan": 8,
+    "bank_statement": 4,
+    "insurance_doc": 4,
+    "medical_bill": 3
+  },
+  "predicted_types": {
+    "gst_invoice": 24,
+    "tax_invoice": 20,
+    "purchase_order": 12,
+    "receipt": 10,
+    "challan": 8,
+    "bank_statement": 4,
+    "insurance_doc": 4,
+    "medical_bill": 3
+  },
+  "classification_accuracy": 1.0,
+  "extractable_documents": 85,
+  "route_counts": {
+    "json_formatter": 85
+  },
+  "gst_tax_documents": 44,
+  "gst_tax_valid_without_errors": 44,
+  "total_errors": 0,
+  "total_warnings": 0,
+  "mcp_tool_calls": 132,
+  "avg_overall_confidence": 0.9482
+}

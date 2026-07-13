@@ -1,0 +1,32 @@
+{
+  "dataset": "FATURA",
+  "source": "https://zenodo.org/records/8261508",
+  "documents_scanned": 10000,
+  "documents_classified": 10000,
+  "doc_type_counts": {
+    "tax_invoice": 10000
+  },
+  "split_counts": {
+    "test": 1400,
+    "dev": 1400,
+    "train": 7200
+  },
+  "route_counts": {
+    "human_review": 10000
+  },
+  "field_counts": {
+    "invoice_number": 2203,
+    "invoice_date": 9800,
+    "seller_name": 10000,
+    "seller_gstin": 2400,
+    "grand_total": 7276,
+    "currency": 6129
+  },
+  "documents_with_core_info": 1546,
+  "documents_with_all_required_gst_fields": 301,
+  "total_errors": 29002,
+  "total_warnings": 12423,
+  "mcp_tool_calls": 30000,
+  "avg_overall_confidence": 0.8476,
+  "elapsed_seconds": 7.01
+}

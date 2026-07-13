@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Project ---
+.env
+.env.local
+.env.*.local
+*.log
+logs/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Data & models (bind-mounts) ---
+data/
+models/*
+!models/.gitkeep
+samples/*.pdf
+!samples/.gitkeep
+
+# --- Alembic ---
+backend/alembic/versions/__pycache__/
+
+# --- Frontend ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo

@@ -1,0 +1,195 @@
+﻿name: docai
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: docai-postgres
+    environment:
+      POSTGRES_USER: ${DOCAI_POSTGRES_USER:-docai}
+      POSTGRES_PASSWORD: ${DOCAI_POSTGRES_PASSWORD:-docai}
+      POSTGRES_DB: ${DOCAI_POSTGRES_DB:-docai}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DOCAI_POSTGRES_USER:-docai} -d ${DOCAI_POSTGRES_DB:-docai}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: docai-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./data/redis:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2024-10-13T13-34-11Z
+    container_name: docai-minio
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${DOCAI_MINIO_ACCESS_KEY:-docai}
+      MINIO_ROOT_PASSWORD: ${DOCAI_MINIO_SECRET_KEY:-docai-secret}
+    volumes:
+      - ./data/minio:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.0
+    container_name: docai-qdrant
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:6333/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.4.2
+    container_name: docai-ollama
+    volumes:
+      - ./models:/root/.ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:11434/api/tags || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  ollama-init:
+    image: curlimages/curl:8.10.1
+    container_name: docai-ollama-init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        BASE=http://ollama:11434
+        echo "[ollama-init] waiting for $${BASE}/api/tags ..."
+        for i in $$(seq 1 60); do
+          if curl -fsS "$${BASE}/api/tags" >/dev/null 2>&1; then break; fi
+          sleep 2
+        done
+        pull_if_missing() {
+          model="$$1"
+          have=$$(curl -fsS "$${BASE}/api/tags" | grep -F "\"$${model}\"" || true)
+          if [ -n "$${have}" ]; then
+            echo "[ollama-init] model already present: $${model}"
+          else
+            echo "[ollama-init] pulling $${model} ..."
+            curl -fsS -X POST "$${BASE}/api/pull" -H 'Content-Type: application/json' \
+              -d "{\"name\":\"$${model}\",\"stream\":false}" >/dev/null
+            echo "[ollama-init] pulled $${model}"
+          fi
+        }
+        pull_if_missing "qwen2.5-vl:7b"
+        pull_if_missing "llama3.2:3b"
+        echo "[ollama-init] done"
+    restart: "no"
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docai-app
+    env_file: .env
+    environment:
+      DOCAI_POSTGRES_HOST: postgres
+      DOCAI_REDIS_HOST: redis
+      DOCAI_MINIO_ENDPOINT: minio:9000
+      DOCAI_MINIO_PUBLIC_ENDPOINT: ${DOCAI_MINIO_PUBLIC_ENDPOINT:-localhost:9000}
+      DOCAI_QDRANT_HOST: qdrant
+      DOCAI_OLLAMA_HOST: ollama
+    volumes:
+      - ./models:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8000/api/v1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docai-worker
+    env_file: .env
+    environment:
+      DOCAI_POSTGRES_HOST: postgres
+      DOCAI_REDIS_HOST: redis
+      DOCAI_MINIO_ENDPOINT: minio:9000
+      DOCAI_MINIO_PUBLIC_ENDPOINT: ${DOCAI_MINIO_PUBLIC_ENDPOINT:-localhost:9000}
+      DOCAI_QDRANT_HOST: qdrant
+      DOCAI_OLLAMA_HOST: ollama
+      DOCAI_OCR_PREWARM: "true"
+    volumes:
+      - ./models:/root/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    command: ["rq", "worker", "documents", "--url", "redis://redis:6379/0", "--name", "docai-worker"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ledgerlens-frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
