@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
   <rect width="1200" height="720" fill="#f1f5f9"/>
   <rect x="24" y="24" width="1152" height="672" rx="28" fill="#fff" stroke="#cbd5e1"/>
-  <text x="72" y="86" font-family="Arial" font-size="30" font-weight="700" fill="#0f172a">Insights & Export</text>
+  <text x="72" y="86" font-family="Arial" font-size="30" font-weight="700" fill="#0f172a">Insights &amp; Export</text>
   <text x="72" y="118" font-family="Arial" font-size="15" fill="#64748b">Export structured document intelligence for finance, audit, and demos.</text>
   <g>
     <rect x="72" y="160" width="240" height="120" rx="18" fill="#fff" stroke="#cbd5e1"/>
