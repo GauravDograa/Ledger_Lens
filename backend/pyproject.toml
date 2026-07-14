@@ -1,10 +1,11 @@
 [project]
 name = "docai-backend"
 version = "0.1.0"
-description = "Enterprise Agentic AI Document Intelligence Platform — Phase 1 backend."
+description = "Enterprise Agentic AI Document Intelligence Platform - backend."
 readme = "../README.md"
 requires-python = ">=3.11,<3.13"
-authors = [{ name = "DocAI Team" }]
+authors = [{ name = "Gaurav Dogra" }]
+license = { text = "MIT" }
 dependencies = [
     # Web
     "fastapi==0.115.6",

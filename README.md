@@ -171,3 +171,7 @@ frontend/src/
   lib/            API client, auth storage, exports, shared types
   stores/         upload state store
 ```
+
+## License
+
+This project is licensed under the MIT License. Copyright (c) 2026 Gaurav Dogra.
