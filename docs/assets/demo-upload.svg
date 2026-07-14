@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f1f5f9"/>
+  <rect x="24" y="24" width="1152" height="672" rx="28" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="24" y="24" width="250" height="672" rx="28" fill="#0f172a"/>
+  <text x="56" y="76" font-family="Arial" font-size="24" font-weight="700" fill="#fff">LedgerLens AI</text>
+  <text x="56" y="108" font-family="Arial" font-size="14" fill="#94a3b8">Autonomous document ops</text>
+  <rect x="48" y="152" width="202" height="44" rx="12" fill="#2563eb"/>
+  <text x="84" y="181" font-family="Arial" font-size="15" font-weight="700" fill="#fff">Upload</text>
+  <text x="84" y="236" font-family="Arial" font-size="15" fill="#cbd5e1">Review</text>
+  <text x="84" y="292" font-family="Arial" font-size="15" fill="#cbd5e1">Insights</text>
+  <text x="84" y="348" font-family="Arial" font-size="15" fill="#cbd5e1">Benchmarks</text>
+  <text x="320" y="78" font-family="Arial" font-size="28" font-weight="700" fill="#0f172a">Document Intake</text>
+  <text x="320" y="106" font-family="Arial" font-size="15" fill="#64748b">Batch PDF upload with visibility-aware polling and live job progress.</text>
+  <rect x="320" y="150" width="350" height="430" rx="18" fill="#fff" stroke="#cbd5e1"/>
+  <text x="352" y="194" font-family="Arial" font-size="18" font-weight="700" fill="#0f172a">Upload PDF</text>
+  <rect x="352" y="228" width="286" height="240" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="8 8"/>
+  <text x="450" y="330" font-family="Arial" font-size="48" fill="#64748b">PDF</text>
+  <text x="395" y="382" font-family="Arial" font-size="16" font-weight="700" fill="#334155">Drop files or press Enter</text>
+  <text x="396" y="410" font-family="Arial" font-size="13" fill="#64748b">Single or batch invoice processing</text>
+  <rect x="708" y="150" width="410" height="430" rx="18" fill="#fff" stroke="#cbd5e1"/>
+  <text x="740" y="194" font-family="Arial" font-size="18" font-weight="700" fill="#0f172a">Uploaded files</text>
+  <g>
+    <rect x="740" y="228" width="346" height="96" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="762" y="260" font-family="Arial" font-size="15" font-weight="700" fill="#0f172a">gst_invoice_001.pdf</text>
+    <text x="762" y="284" font-family="Arial" font-size="13" fill="#64748b">job-8fd12a · extractor</text>
+    <rect x="762" y="300" width="280" height="10" rx="5" fill="#dbeafe"/>
+    <rect x="762" y="300" width="224" height="10" rx="5" fill="#2563eb"/>
+  </g>
+  <g>
+    <rect x="740" y="348" width="346" height="96" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="762" y="380" font-family="Arial" font-size="15" font-weight="700" fill="#0f172a">purchase_order_002.pdf</text>
+    <text x="762" y="404" font-family="Arial" font-size="13" fill="#64748b">job-a31fc9 · completed</text>
+    <rect x="762" y="420" width="280" height="10" rx="5" fill="#dcfce7"/>
+    <rect x="762" y="420" width="280" height="10" rx="5" fill="#16a34a"/>
+  </g>
+</svg>
