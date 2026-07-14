@@ -1,19 +1,32 @@
 ﻿# LedgerLens AI
 
-**Autonomous Enterprise Document Processing Platform** for invoices and business documents.
+**AI-powered document processing system for invoices and business documents.**
 
-LedgerLens AI is built to look and feel like a production enterprise AI system, not a simple OCR demo. It combines a supervised LangGraph agent workflow, OCR, LLM extraction, MCP-style validation tools, human-in-the-loop review, observability, benchmark evaluation, and a secure Next.js operator console.
+LedgerLens AI lets a user upload PDF documents, automatically classify them, extract useful fields, validate the extracted data, send doubtful cases for human review, and export the final results. The project is built like a real-world full-stack AI application with a backend, worker queue, database, storage, agent workflow, and dashboard UI.
 
 ![LedgerLens AI Architecture](docs/assets/architecture.png)
 
-## Why This Project Stands Out
+## Project Overview
 
-- **Agentic workflow:** classifier, supervisor, OCR, layout, extraction, validation, review, and formatter agents.
-- **Enterprise validation:** MCP-style GSTIN lookup, vendor database checks, ERP duplicate checks, and invoice total validation.
-- **Human-in-the-loop:** low-confidence or risky cases pause for review and resume from graph checkpoints.
-- **Production-style backend:** FastAPI, LangGraph, RQ, Redis, PostgreSQL, MinIO, Qdrant, Ollama, Alembic, Docker Compose.
-- **Operations console:** login, upload, review, insights, exports, benchmarks, and admin-only routes.
-- **Benchmark proof:** evaluation summaries from 10,085 processed documents are surfaced directly in the UI.
+This project shows how an AI document-processing system can work from end to end:
+
+- **Upload documents:** users can upload single or multiple PDF files from the web dashboard.
+- **Classify documents:** the system identifies what type of document was uploaded.
+- **Extract information:** OCR and AI agents extract fields such as invoice number, dates, parties, totals, taxes, and line items.
+- **Validate results:** extracted data is checked using business rules and external-system style validation tools.
+- **Human review:** low-confidence results can be edited and approved by a reviewer.
+- **Export output:** final results can be downloaded as CSV, JSON, or printable HTML.
+- **Track performance:** the dashboard shows job status, progress, benchmark results, and operational metrics.
+
+## What I Built
+
+- A **Next.js frontend** for upload, review, insights, exports, and benchmark views.
+- A **FastAPI backend** with authentication, document APIs, job APIs, review APIs, and metrics APIs.
+- A **LangGraph agent workflow** for classification, OCR, extraction, validation, review, and final formatting.
+- An **async processing system** using Redis and RQ workers.
+- **Storage and database layers** using PostgreSQL, MinIO, and Qdrant.
+- A **mock API mode** so the frontend can be demonstrated even without Docker running.
+- Evaluation summaries from **10,085 processed documents** shown inside the UI.
 
 ## Demo Screens
 
